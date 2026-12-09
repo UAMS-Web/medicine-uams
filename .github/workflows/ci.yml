@@ -18,6 +18,8 @@ name: CI
 #   `composer mutate` names the Unit test files, because the Unit bootstrap loads Patchwork and a
 #   child that scans `tests/Unit` for tests dies and is scored as a kill. `mutate-ignore-paths` is left
 #   at its default: it takes directories, not files.
+# - The chain's `changed-tests` job runs at its default, on `tests/Unit`: the Unit suite mocks WordPress with
+#   Brain Monkey and needs no database or host, so nothing turns it off.
 # - The repository is public, so no job is gated on `RUN_REMOTE_CI`.
 #
 # The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
@@ -58,7 +60,7 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.17.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.1
     with:
       linux-only: true
       mutate-paths: thinstrip.php
