@@ -9,7 +9,8 @@
 //   shivammathur                  the GitHub account that owns the setup-php action
 //   uamswp                        the start of a repository name, `uamswp-migration-api`
 // .claude/, .agents/ and .cursor/ hold the files the sync writes; their spelling is checked at the
-// source, in UAMS-Web/uams-claude-skills.
+// source, in UAMS-Web/uams-claude-skills. .phpstan/ is PHPStan's cache (`tmpDir` in phpstan.neon.dist),
+// written by a local `composer stan` and never committed.
 {
   "version": "0.2",
   "language": "en",
@@ -34,6 +35,7 @@
     ".cursor/**",
     "node_modules/**",
     "vendor/**",
+    ".phpstan/**",
     "**/*.lock",
     "package-lock.json",
     "project-words.txt"
