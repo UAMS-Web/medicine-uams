@@ -38,6 +38,16 @@ The `CI` workflow calls the shared job chain in [`UAMS-Web/uams-ci-workflows`](h
 
 A full mutation run also runs weekly on a schedule.
 
+Three more workflows run beside `CI`, and `master` requires none of them:
+
+| Workflow | When it runs | What it does |
+| --- | --- | --- |
+| `Assign author` | A pull request opens or merges | Assigns the pull request, and at the merge the issues it closes, to its author |
+| `Check commit session links` | A pull request opens or gets a push | Fails when a commit message carries a trailer linking to a tool session |
+| `Check issue types` | Weekly, and by hand | Fails, listing the numbers, when an open issue has no issue type |
+
+Each one is an unedited copy of a template in `.claude/skills/`, and the chain's `Synced files` job fails when a copy differs.
+
 ## What ships
 
 `.gitattributes` keeps the GitHub download to `style.css`, `thinstrip.php` and `screenshot.png`. A new file the theme runs needs its own `-export-ignore` line in the same change, or it is missing from the download; the download-archive check reports any file that ships and should not.
