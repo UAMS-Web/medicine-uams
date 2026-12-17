@@ -9,9 +9,10 @@ name: CI
 #   synced `.claude/skills` scripts, the Composer scripts `test:pint`, `test:refactor`,
 #   `stan` and `test`, and `tests/skip-baseline.json` for the Pest job.
 # - The chain's `floor-lint` job replaces the earlier private `lint` and `lint-floor` jobs:
-#   it parses every shipped PHP file under PHP 8.2, the supported floor, with the same
-#   `find` and `php -l` command (`tests/` and `vendor/` left out). The development PHP is
-#   parsed by every other job.
+#   it runs `php -l` under PHP 8.2, the supported floor, on every PHP file in the theme's
+#   download and on no other file. The list is read from `git archive HEAD`, so it follows the
+#   keep-list in `.gitattributes`, and an archive with no PHP file fails the job. The synced
+#   scripts, the Rector configuration and `tests/` run only under the development PHP.
 # - The chain's `download-archive` job checks that the GitHub download holds only what the
 #   theme runs, against the keep-list in `.gitattributes`.
 # - The chain's `mutate` job runs on by default. `mutate-paths` names the first-party PHP files, and
@@ -66,7 +67,11 @@ jobs:
       mutate-paths: thinstrip.php
       floor-lint: true
       floor-lint-php: '8.2'
-      floor-lint-command: find . -name '*.php' -not -path './vendor/*' -not -path './tests/*' -print0 | xargs -0 -n1 php -l
+      floor-lint-command: |
+        set -euo pipefail
+        files=$(git archive --format=tar HEAD | tar -tf - | { grep '\.php$' || true; })
+        if [ -z "$files" ]; then echo "::error::The download holds no PHP file to parse"; exit 1; fi
+        printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 -n1 php -l
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
 
