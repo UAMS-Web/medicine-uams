@@ -1,13 +1,41 @@
-// Spell check configuration for this repository's own prose (UAMS-Web/medicine-uams#63).
-// Every entry in "words" is a name that cannot be reworded, per the american-english-prose rule:
-//   uams, UAMS     the organization, and the `uams-2016` parent theme's folder name
+// Spell check configuration, run by `npm run spell` and the `spell` job in .github/workflows/ci.yml.
+// The shared words are in project-words.txt, which the sync adds to. Every entry in "words" below is a
+// name this theme alone writes and that cannot be reworded, per the american-english-prose rule:
+//   postdivrich    the WordPress post editor's element id, `#postdivrich`
 //   Snoqualmie     the theme's display name, from the `Theme Name` header in style.css
 //   thinstrip      the header partial's file name, `thinstrip.php`
-//   postdivrich    the WordPress post editor's element id, `#postdivrich`
-//   phpstan        the tool and its configuration file, `phpstan.neon.dist`
+// A word that only some files may use is in "overrides", keyed to those files. Each is a fixed name too:
+//   quicklinks, uamssearcharea    class names and an element id in the markup thinstrip.php prints
+//   shivammathur                  the GitHub account that owns the setup-php action
+//   uamswp                        the start of a repository name, `uamswp-migration-api`
+// .claude/, .agents/ and .cursor/ hold the files the sync writes; their spelling is checked at the
+// source, in UAMS-Web/uams-claude-skills.
 {
   "version": "0.2",
-  "language": "en-US",
-  "words": ["phpstan", "postdivrich", "Snoqualmie", "thinstrip", "uams"],
-  "ignorePaths": ["vendor/**", "composer.lock", ".claude/**", ".agents/**", ".cursor/**"]
+  "language": "en",
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./project-words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": ["project-words"],
+  "words": ["postdivrich", "Snoqualmie", "thinstrip"],
+  "overrides": [
+    { "filename": "thinstrip.php", "words": ["quicklinks", "uamssearcharea"] },
+    { "filename": ".github/**", "words": ["shivammathur"] },
+    { "filename": "rector.php", "words": ["uamswp"] }
+  ],
+  "ignorePaths": [
+    ".git/**",
+    ".claude/**",
+    ".agents/**",
+    ".cursor/**",
+    "node_modules/**",
+    "vendor/**",
+    "**/*.lock",
+    "package-lock.json",
+    "project-words.txt"
+  ]
 }
