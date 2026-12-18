@@ -1,0 +1,11 @@
+{
+  "name": "medicine-uams",
+  "private": true,
+  "description": "Development tooling for the medicine-uams theme. Nothing here ships with the theme.",
+  "scripts": {
+    "spell": "node scripts/spell.mjs"
+  },
+  "devDependencies": {
+    "cspell": "^10.7.0"
+  }
+}

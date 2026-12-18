@@ -1,7 +1,7 @@
 name: CI
 
-# Calls the shared job chain in UAMS-Web/uams-ci-workflows and adds the one job a
-# ruleset requires, `CI`.
+# Calls the shared job chain in UAMS-Web/uams-ci-workflows and adds two jobs: `Spell check`,
+# which the chain does not have, and the one job a ruleset requires, `CI`.
 #
 # - `uses:` names a release tag of UAMS-Web/uams-ci-workflows, never a branch, so a change
 #   to the shared chain reaches this repository only when the tag here moves.
@@ -21,15 +21,17 @@ name: CI
 #   at its default: it takes directories, not files.
 # - The chain's `changed-tests` job runs at its default, on `tests/Unit`: the Unit suite mocks WordPress with
 #   Brain Monkey and needs no database or host, so nothing turns it off.
+# - The `spell` job runs `npm run spell` (cspell, configured in `cspell.json`). `package.json` and
+#   `package-lock.json` exist for it alone, and neither ships with the theme.
 # - The repository is public, so no job is gated on `RUN_REMOTE_CI`.
 #
 # The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
-# pull-request-body checks, `Attribution footer` and `Closing keywords`). It `needs:` the call,
-# runs `if: always()`, and fails unless the call reports `success`: a `skipped` or `cancelled`
-# call fails it. The called workflow ends in a `Chain result` job that needs every job in the
+# pull-request-body checks, `Attribution footer` and `Closing keywords`). It `needs:` the call
+# and the `spell` job, runs `if: always()`, and fails unless both report `success`: a `skipped` or
+# `cancelled` one fails it. The called workflow ends in a `Chain result` job that needs every job in the
 # chain, so the call is `success` only when every job in it succeeded. A ruleset therefore never
 # lists a job by name, and the chain can gain or lose a job without a ruleset change. Do not
-# rename `CI`, and do not rename the `checks` job without changing `needs:` below.
+# rename `CI`, and do not rename the `checks` or `spell` job without changing `needs:` below.
 
 on:
   pull_request:
@@ -75,11 +77,25 @@ jobs:
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
 
-  # The one check a ruleset requires from this workflow. Keep `needs:` naming the call;
+  # From the `spell-check` skill's templates/spell-job.yml. Needs no PHP, so it stands outside the chain.
+  spell:
+    name: Spell check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run spell
+
+  # The one check a ruleset requires from this workflow. Keep `needs:` naming the call and `spell`;
   # scripts/check-templates.mjs in UAMS-Web/uams-claude-skills checks it.
   ci:
     name: CI
-    needs: [checks]
+    needs: [checks, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
