@@ -11,6 +11,8 @@ Written against v1.0.2, without the `functions.php` file, its test and its mutat
 
 The suite needs no WordPress install and no database: WordPress functions are mocked with Brain Monkey.
 
+The spell check is the one Node tool: run `npm ci` once, then `npm run spell`. It needs Node 22.18 or later, and a word it flags is reworded before it is added to a dictionary.
+
 ## Composer scripts
 
 | Script | What it runs |
@@ -34,7 +36,7 @@ Before changing code that has no test, add one that captures what it does now; t
 
 ## Checks on a pull request
 
-The `CI` workflow calls the shared job chain in [`UAMS-Web/uams-ci-workflows`](https://github.com/UAMS-Web/uams-ci-workflows) at a release tag. The chain's jobs include Pest, mutation testing on the changed files, PHPStan, Pint, Rector, a PHP 8.2 parse of every shipped PHP file, Composer validation, the download-archive check and the checks on the synced agent files. This repository's own `CI` job passes only when the whole chain succeeded, and it is the check `master` requires, together with `Attribution footer` and `Closing keywords` on the pull request body.
+The `CI` workflow calls the shared job chain in [`UAMS-Web/uams-ci-workflows`](https://github.com/UAMS-Web/uams-ci-workflows) at a release tag. The chain's jobs include Pest, mutation testing on the changed files, PHPStan, Pint, Rector, a PHP 8.2 parse of every shipped PHP file, Composer validation, the download-archive check and the checks on the synced agent files. The workflow adds one job of its own, `Spell check`, which runs `npm run spell`. This repository's own `CI` job passes only when the whole chain and the spell check succeeded, and it is the check `master` requires, together with `Attribution footer` and `Closing keywords` on the pull request body.
 
 A full mutation run also runs weekly on a schedule.
 
