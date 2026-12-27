@@ -5,7 +5,7 @@ One heading per symptom, as it shows on the site or in the admin.
 - [The theme is listed under Broken Themes: "The parent theme is missing"](#the-theme-is-listed-under-broken-themes-the-parent-theme-is-missing)
 - [The header has no College of Medicine line](#the-header-has-no-college-of-medicine-line)
 
-v1.0.2 still describes an ACF editor entry on this page. `master` removes it for the next release, along with the script behind it.
+v1.0.2 still carries a script for an ACF field that the one site running the theme does not have. `master` removes it for the next release, so this page has no entry for it.
 
 ## The theme is listed under Broken Themes: "The parent theme is missing"
 
