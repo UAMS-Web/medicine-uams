@@ -2,7 +2,7 @@
 
 How to work on the theme: setting up a clone, the Composer scripts, and the checks a pull request runs. The issue-to-merge path (an issue, a branch linked to it, a pull request to `master` with a test plan) is in the [contributing guide](https://github.com/UAMS-Web/medicine-uams/blob/master/CONTRIBUTING.md).
 
-Written against v1.0.2, without the `functions.php` file, its test and its mutation path that v1.0.2 still carries and `master` removes for the next release.
+v1.0.2 still carries a `functions.php` file, its test and its mutation path. `master` removes them for the next release, so this page leaves them out.
 
 ## Setting up
 
