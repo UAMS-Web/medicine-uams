@@ -2,7 +2,7 @@
 
 Everything the child theme does, file by file. Anything not listed here comes from the parent theme, `uams-2016`, unchanged.
 
-Written against v1.0.2, without the `functions.php` that v1.0.2 still ships and `master` removes for the next release. Its one function, `my_acf_admin_head()`, printed a script and a style for an ACF field that the one site running the theme does not have, so it moved nothing.
+v1.0.2 still ships a `functions.php`, which `master` removes for the next release, so this page leaves it out. Its one function, `my_acf_admin_head()`, printed a script and a style for an ACF field that the one site running the theme does not have, so it moved nothing.
 
 | File | What it does | How WordPress loads it |
 | --- | --- | --- |
