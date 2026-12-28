@@ -1,7 +1,8 @@
 name: CI
 
 # Calls the shared job chain in UAMS-Web/uams-ci-workflows and adds two jobs: `Spell check`,
-# which the chain does not have, and the one job a ruleset requires, `CI`.
+# which checks the whole tree (the chain's own `spell` input, left off here, checks only a pull
+# request's changed files), and the one job a ruleset requires, `CI`.
 #
 # - `uses:` names a release tag of UAMS-Web/uams-ci-workflows, never a branch, so a change
 #   to the shared chain reaches this repository only when the tag here moves.
